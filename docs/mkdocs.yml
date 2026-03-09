@@ -1,0 +1,218 @@
+# StrataRouter Documentation
+# Production-grade semantic routing engine
+# © 2024-2026 StrataRouter
+
+site_name: STRATAROUTER
+site_description: Production-grade semantic routing with <10ms P99 latency and 95.4% accuracy
+site_author: StrataRouter Team
+site_url: https://docs.stratarouter.dev
+
+repo_name: stratarouter/stratarouter
+repo_url: https://github.com/stratarouter/stratarouter
+edit_uri: edit/main/docs/
+
+copyright: "&copy; 2024-2026 StrataRouter. Licensed under BSL 1.1."
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  
+  font:
+    text: Inter
+    code: Roboto Mono
+  
+  features:
+    - content.code.select
+    - content.tabs.link
+    - content.tooltips
+    - navigation.footer
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+  
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+      lang: en
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css
+  - stylesheets/langchain-theme.css
+  - stylesheets/final-fix.css
+
+extra_javascript:
+  - javascripts/extra.js
+  - javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/stratarouter/stratarouter
+      name: View on GitHub
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/stratarouter
+      name: Join Discord
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/stratarouter
+      name: Follow on Twitter
+
+nav:
+  - Home: index.md
+  
+  - Get Started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - First Router: getting-started/first-router.md
+      - Concepts: getting-started/concepts.md
+      - Configuration: getting-started/configuration.md
+      - FAQ: getting-started/faq.md
+  
+  - Core Engine:
+      - Overview: core/overview.md
+      - Architecture: core/architecture.md
+      - Routing Engine: core/routing-engine.md
+      - HNSW Index: core/hnsw-index.md
+      - Algorithms: core/algorithms.md
+      - Performance: core/performance.md
+      - Python API: core/python-api.md
+      - Rust API: core/rust-api.md
+      - Examples: core/examples.md
+  
+  - Runtime:
+      - Overview: runtime/overview.md
+      - Architecture: runtime/architecture.md
+      - Bridge: runtime/bridge.md
+      - Execution Engine: runtime/execution-engine.md
+      - Caching: runtime/caching.md
+      - Batch Processing: runtime/batch.md
+      - State Management: runtime/state.md
+      - Observability: runtime/observability.md
+      - Python API: runtime/python-api.md
+  
+  - Enterprise:
+      - Overview: enterprise/overview.md
+      - Consensus Engine: enterprise/consensus.md
+      - Multi-Tenancy: enterprise/multi-tenancy.md
+      - Security: enterprise/security.md
+  
+  - Integrations:
+      - LangChain: guides/integrations/langchain.md
+      - LangGraph: guides/integrations/langgraph.md
+      - CrewAI: guides/integrations/crewai.md
+      - AutoGen: guides/integrations/autogen.md
+      - OpenAI: guides/integrations/openai.md
+      - Google: guides/integrations/google.md
+      - Custom: guides/integrations/custom.md
+  
+  - Production:
+      - Deployment: guides/production/deployment.md
+      - Configuration: guides/production/configuration.md
+      - Monitoring: guides/production/monitoring.md
+      - Tuning: guides/production/tuning.md
+      - Scaling: guides/production/scaling.md
+      - Security: guides/production/security.md
+      - Troubleshooting: guides/production/troubleshooting.md
+  
+  - Advanced:
+      - Custom Encoders: guides/advanced/custom-encoders.md
+      - Policy Engine: guides/advanced/policy.md
+      - Multi-Model: guides/advanced/multi-model.md
+  
+  - Reference:
+      - Configuration: reference/configuration.md
+      - Environment: reference/environment.md
+      - CLI: reference/cli.md
+      - Python SDK: reference/python-sdk.md
+      - Errors: reference/errors.md
+      - Changelog: reference/changelog.md
+      - Roadmap: reference/roadmap.md
+  
+  - Community:
+      - Contributing: community/contributing.md
+      - Code of Conduct: community/code-of-conduct.md
+      - Security: community/security.md
+      - FAQ: community/faq.md
+      - Success Stories: community/success-stories.md
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn

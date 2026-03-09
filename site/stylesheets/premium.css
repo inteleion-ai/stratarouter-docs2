@@ -1,0 +1,615 @@
+/*
+ * StrataRouter Premium CSS
+ * Minimalistic design exceeding Google & Zerodha standards
+ * Optimized for speed, clarity, and professional aesthetics
+ */
+
+/* ============================================================================
+   GLOBAL VARIABLES - Design System
+   ============================================================================ */
+
+:root {
+  /* Colors - Light Mode */
+  --sr-primary: #0066FF;
+  --sr-primary-light: #3385FF;
+  --sr-primary-dark: #0052CC;
+  
+  --sr-text-primary: #1a1a1a;
+  --sr-text-secondary: #666666;
+  --sr-text-tertiary: #999999;
+  
+  --sr-bg-primary: #ffffff;
+  --sr-bg-secondary: #f8f9fa;
+  --sr-bg-tertiary: #f0f2f5;
+  
+  --sr-border: #e0e0e0;
+  --sr-border-light: #f0f0f0;
+  
+  --sr-success: #00C853;
+  --sr-warning: #FFC107;
+  --sr-error: #FF3D00;
+  --sr-info: #2196F3;
+  
+  /* Spacing */
+  --sr-space-xs: 0.25rem;
+  --sr-space-sm: 0.5rem;
+  --sr-space-md: 1rem;
+  --sr-space-lg: 1.5rem;
+  --sr-space-xl: 2rem;
+  --sr-space-2xl: 3rem;
+  
+  /* Typography */
+  --sr-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sr-font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", "JetBrains Mono", monospace;
+  
+  --sr-text-xs: 0.75rem;
+  --sr-text-sm: 0.875rem;
+  --sr-text-base: 1rem;
+  --sr-text-lg: 1.125rem;
+  --sr-text-xl: 1.25rem;
+  --sr-text-2xl: 1.5rem;
+  --sr-text-3xl: 1.875rem;
+  --sr-text-4xl: 2.25rem;
+  
+  /* Shadows - Subtle and premium */
+  --sr-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sr-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --sr-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --sr-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --sr-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode variables */
+[data-md-color-scheme="slate"] {
+  --sr-text-primary: #e8eaed;
+  --sr-text-secondary: #bdc1c6;
+  --sr-text-tertiary: #9aa0a6;
+  
+  --sr-bg-primary: #0a0a0a;
+  --sr-bg-secondary: #1a1a1a;
+  --sr-bg-tertiary: #252525;
+  
+  --sr-border: #333333;
+  --sr-border-light: #2a2a2a;
+  
+  --sr-primary: #4A9EFF;
+  --sr-success: #00E676;
+  --sr-error: #FF5252;
+}
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sr-font-sans);
+  font-size: var(--sr-text-base);
+  line-height: 1.6;
+  color: var(--sr-text-primary);
+  background: var(--sr-bg-primary);
+}
+
+/* ============================================================================
+   LAYOUT - Minimal & Spacious
+   ============================================================================ */
+
+.md-header {
+  background: var(--sr-bg-primary);
+  border-bottom: 1px solid var(--sr-border-light);
+  box-shadow: none;
+  height: 3.5rem;
+}
+
+.md-header__title {
+  font-weight: 600;
+  font-size: var(--sr-text-xl);
+  letter-spacing: -0.02em;
+}
+
+.md-tabs {
+  background: var(--sr-bg-primary);
+  border-bottom: 1px solid var(--sr-border-light);
+}
+
+.md-main {
+  margin-top: 0;
+}
+
+.md-content {
+  max-width: 50rem;
+  padding: var(--sr-space-2xl) var(--sr-space-xl);
+}
+
+.md-sidebar {
+  width: 15rem;
+}
+
+.md-sidebar--primary {
+  left: 0;
+}
+
+.md-sidebar--secondary {
+  right: 0;
+  width: 13rem;
+}
+
+/* ============================================================================
+   TYPOGRAPHY - Clear & Readable
+   ============================================================================ */
+
+.md-typeset {
+  font-size: var(--sr-text-base);
+  line-height: 1.7;
+  color: var(--sr-text-primary);
+}
+
+.md-typeset h1 {
+  font-size: var(--sr-text-4xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 var(--sr-space-xl);
+  color: var(--sr-text-primary);
+}
+
+.md-typeset h2 {
+  font-size: var(--sr-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: var(--sr-space-2xl) 0 var(--sr-space-lg);
+  border-bottom: 1px solid var(--sr-border-light);
+  padding-bottom: var(--sr-space-sm);
+}
+
+.md-typeset h3 {
+  font-size: var(--sr-text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: var(--sr-space-xl) 0 var(--sr-space-md);
+}
+
+.md-typeset h4 {
+  font-size: var(--sr-text-xl);
+  font-weight: 600;
+  margin: var(--sr-space-lg) 0 var(--sr-space-sm);
+}
+
+.md-typeset p {
+  margin: 0 0 var(--sr-space-md);
+}
+
+.md-typeset a {
+  color: var(--sr-primary);
+  text-decoration: none;
+  transition: var(--sr-transition);
+  border-bottom: 1px solid transparent;
+}
+
+.md-typeset a:hover {
+  color: var(--sr-primary-dark);
+  border-bottom-color: var(--sr-primary);
+}
+
+.md-typeset code {
+  font-family: var(--sr-font-mono);
+  font-size: 0.9em;
+  background: var(--sr-bg-tertiary);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  color: var(--sr-text-primary);
+}
+
+/* ============================================================================
+   CODE BLOCKS - Clean & Minimal
+   ============================================================================ */
+
+.md-typeset pre {
+  background: var(--sr-bg-secondary);
+  border: 1px solid var(--sr-border-light);
+  border-radius: 6px;
+  padding: var(--sr-space-lg);
+  margin: var(--sr-space-lg) 0;
+  overflow-x: auto;
+}
+
+.md-typeset pre code {
+  background: none;
+  padding: 0;
+  font-size: var(--sr-text-sm);
+  line-height: 1.5;
+}
+
+.highlight {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Copy button */
+.md-clipboard {
+  color: var(--sr-text-secondary);
+  transition: var(--sr-transition);
+}
+
+.md-clipboard:hover {
+  color: var(--sr-primary);
+}
+
+/* ============================================================================
+   TABLES - Minimal & Scannable
+   ============================================================================ */
+
+.md-typeset table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--sr-space-lg) 0;
+  border: 1px solid var(--sr-border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.md-typeset table thead {
+  background: var(--sr-bg-secondary);
+}
+
+.md-typeset table th {
+  font-weight: 600;
+  text-align: left;
+  padding: var(--sr-space-sm) var(--sr-space-md);
+  border-bottom: 2px solid var(--sr-border);
+  font-size: var(--sr-text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sr-text-secondary);
+}
+
+.md-typeset table td {
+  padding: var(--sr-space-sm) var(--sr-space-md);
+  border-bottom: 1px solid var(--sr-border-light);
+}
+
+.md-typeset table tbody tr:hover {
+  background: var(--sr-bg-tertiary);
+}
+
+/* ============================================================================
+   ADMONITIONS - Zerodha-inspired alerts
+   ============================================================================ */
+
+.md-typeset .admonition {
+  border-left: 3px solid var(--sr-border);
+  border-radius: 4px;
+  padding: var(--sr-space-md) var(--sr-space-lg);
+  margin: var(--sr-space-lg) 0;
+  background: var(--sr-bg-secondary);
+}
+
+.md-typeset .admonition-title {
+  font-weight: 600;
+  margin: 0 0 var(--sr-space-sm);
+  font-size: var(--sr-text-base);
+}
+
+.md-typeset .admonition.note {
+  border-left-color: var(--sr-info);
+}
+
+.md-typeset .admonition.tip {
+  border-left-color: var(--sr-success);
+}
+
+.md-typeset .admonition.warning {
+  border-left-color: var(--sr-warning);
+}
+
+.md-typeset .admonition.danger {
+  border-left-color: var(--sr-error);
+}
+
+/* ============================================================================
+   BUTTONS - Minimal & Clear
+   ============================================================================ */
+
+.md-button {
+  display: inline-block;
+  padding: var(--sr-space-sm) var(--sr-space-lg);
+  border-radius: 6px;
+  font-weight: 500;
+  text-align: center;
+  transition: var(--sr-transition);
+  cursor: pointer;
+  border: none;
+  font-size: var(--sr-text-base);
+}
+
+.md-button--primary {
+  background: var(--sr-primary);
+  color: white;
+}
+
+.md-button--primary:hover {
+  background: var(--sr-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--sr-shadow-md);
+}
+
+/* ============================================================================
+   NAVIGATION - Clean & Organized
+   ============================================================================ */
+
+.md-nav {
+  font-size: var(--sr-text-sm);
+}
+
+.md-nav__item {
+  padding: 0.125rem 0;
+}
+
+.md-nav__link {
+  padding: var(--sr-space-xs) var(--sr-space-md);
+  border-radius: 4px;
+  transition: var(--sr-transition);
+}
+
+.md-nav__link:hover {
+  background: var(--sr-bg-tertiary);
+}
+
+.md-nav__link--active {
+  background: var(--sr-bg-tertiary);
+  color: var(--sr-primary);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   SEARCH - Premium feel
+   ============================================================================ */
+
+.md-search__form {
+  background: var(--sr-bg-secondary);
+  border: 1px solid var(--sr-border-light);
+  border-radius: 6px;
+  transition: var(--sr-transition);
+}
+
+.md-search__form:hover {
+  border-color: var(--sr-border);
+  box-shadow: var(--sr-shadow-sm);
+}
+
+.md-search__input {
+  font-size: var(--sr-text-sm);
+  padding: var(--sr-space-sm) var(--sr-space-md);
+}
+
+/* ============================================================================
+   HERO SECTION - Premium landing
+   ============================================================================ */
+
+.hero-section {
+  text-align: center;
+  padding: var(--sr-space-2xl) 0 var(--sr-space-xl);
+  border-bottom: 1px solid var(--sr-border-light);
+  margin-bottom: var(--sr-space-2xl);
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0 0 var(--sr-space-lg);
+}
+
+.hero-subtitle {
+  font-size: var(--sr-text-xl);
+  color: var(--sr-text-secondary);
+  margin: 0 0 var(--sr-space-xl);
+  line-height: 1.5;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--sr-space-md);
+  justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+  padding: var(--sr-space-md) var(--sr-space-xl);
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--sr-transition);
+  font-size: var(--sr-text-base);
+}
+
+.btn-primary {
+  background: var(--sr-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--sr-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--sr-shadow-lg);
+  border-bottom: none;
+}
+
+.btn-secondary {
+  background: var(--sr-bg-secondary);
+  color: var(--sr-text-primary);
+  border: 1px solid var(--sr-border);
+}
+
+.btn-secondary:hover {
+  background: var(--sr-bg-tertiary);
+  border-color: var(--sr-border);
+  border-bottom: 1px solid var(--sr-border);
+}
+
+/* ============================================================================
+   FEATURE GRID - Modern cards
+   ============================================================================ */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sr-space-lg);
+  margin: var(--sr-space-xl) 0;
+}
+
+.feature-card {
+  background: var(--sr-bg-secondary);
+  border: 1px solid var(--sr-border-light);
+  border-radius: 8px;
+  padding: var(--sr-space-xl);
+  transition: var(--sr-transition);
+}
+
+.feature-card:hover {
+  border-color: var(--sr-border);
+  box-shadow: var(--sr-shadow-md);
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--sr-space-md);
+}
+
+.feature-card h3 {
+  font-size: var(--sr-text-xl);
+  font-weight: 600;
+  margin: 0 0 var(--sr-space-sm);
+}
+
+.feature-card p {
+  color: var(--sr-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  font-size: var(--sr-text-sm);
+}
+
+/* ============================================================================
+   CTA GRID - Call to action cards
+   ============================================================================ */
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sr-space-md);
+  margin: var(--sr-space-xl) 0;
+}
+
+.cta-card {
+  background: var(--sr-bg-secondary);
+  border: 1px solid var(--sr-border-light);
+  border-radius: 8px;
+  padding: var(--sr-space-lg);
+  transition: var(--sr-transition);
+}
+
+.cta-card:hover {
+  border-color: var(--sr-primary);
+  box-shadow: var(--sr-shadow-md);
+}
+
+.cta-card h3 {
+  font-size: var(--sr-text-lg);
+  margin: 0 0 var(--sr-space-sm);
+}
+
+.cta-card p {
+  color: var(--sr-text-secondary);
+  font-size: var(--sr-text-sm);
+  margin: 0 0 var(--sr-space-md);
+}
+
+.cta-card a {
+  color: var(--sr-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ============================================================================
+   FOOTER - Clean & minimal
+   ============================================================================ */
+
+.md-footer {
+  background: var(--sr-bg-secondary);
+  border-top: 1px solid var(--sr-border-light);
+}
+
+/* ============================================================================
+   RESPONSIVE - Mobile optimizations
+   ============================================================================ */
+
+@media screen and (max-width: 76.1875em) {
+  .md-sidebar {
+    display: none;
+  }
+  
+  .md-content {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 60em) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+  }
+  
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   PERFORMANCE - GPU acceleration
+   ============================================================================ */
+
+.md-header,
+.md-tabs,
+.feature-card,
+.cta-card,
+.md-button {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ============================================================================
+   PRINT - Clean output
+   ============================================================================ */
+
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer {
+    display: none;
+  }
+  
+  .md-content {
+    margin: 0;
+    padding: 0;
+  }
+}

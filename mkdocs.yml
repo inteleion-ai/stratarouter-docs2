@@ -1,0 +1,272 @@
+site_name: STRATAROUTER
+site_description: Production-grade semantic routing for AI systems — blazing fast, highly accurate.
+site_author: InteleionAI
+site_url: https://docs.stratarouter.com
+
+repo_name: raman-intel/stratarouter
+repo_url: https://github.com/agentdyne9/stratarouter
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+copyright: "Copyright &copy; 2024–2026 STRATAROUTER"
+
+# ─── Theme ────────────────────────────────────────────────────────────────────
+theme:
+  name: material
+  custom_dir: docs/overrides
+  logo: assets/logo.svg
+  favicon: assets/favicon.ico
+  language: en
+
+  palette:
+    # Light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+  font:
+    text: false
+    code: false
+
+  features:
+    - navigation.instant          # No full-page reloads — smooth SPA navigation
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections         # Collapsible section groups in sidebar
+    - navigation.indexes          # Section index pages (e.g. core/index.md)
+    - navigation.footer
+    - navigation.tracking
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+
+  icon:
+    repo: fontawesome/brands/github
+
+# ─── Stylesheets & Scripts ───────────────────────────────────────────────────
+extra_css:
+  - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css
+  - stylesheets/langchain-theme.css
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+# ─── Plugins ──────────────────────────────────────────────────────────────────
+plugins:
+  - search:
+      separator: '[\s\-\.]+'
+
+# ─── Markdown Extensions ──────────────────────────────────────────────────────
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: On this page
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# ─── Extra ────────────────────────────────────────────────────────────────────
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/agentdyne9/stratarouter
+      name: StrataRouter on GitHub
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/stratarouter
+      name: StrataRouter Discord
+
+# ─── Exclude build/status files ───────────────────────────────────────────────
+exclude_docs: |
+  COMPLETION_GUIDE.md
+  DOCUMENTATION_100_PERCENT_COMPLETE.md
+  DOCUMENTATION_COMPLETION_SUMMARY.md
+  DOCUMENTATION_COMPLETION_TRACKING.md
+  DOCUMENTATION_UPDATE_COMPLETE.md
+  FINAL_STATUS_REPORT.md
+  FOOTER_HEADING_FIXES.md
+  FOOTER_LINK_FIXES_COMPLETE.md
+  LAUNCH_READY.md
+  LINK_FIXES_COMPLETE.md
+  QUICK_COMMANDS.md
+  SESSION_SUMMARY.md
+  SETUP_DEPLOYMENT_GUIDE.md
+  TYPOGRAPHY_STANDARDS_APPLIED.md
+  VALIDATION_COMPLETE_FINAL.md
+  GENERATION_GUIDE.md
+  README.md
+  mkdocs.yml
+  create_all_stubs_now.py
+  generate_all_docs.py
+  generate_complete_docs.py
+  generate_remaining_docs.py
+  assets/CREATE_LOGO_PNG.md
+  assets/README.md
+
+# ─── Validation ───────────────────────────────────────────────────────────────
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+
+# ─── Navigation ───────────────────────────────────────────────────────────────
+nav:
+  - Home: index.md
+
+  - Get Started:
+    - getting-started/index.md
+    - Installation: getting-started/installation.md
+    - Quickstart: getting-started/quickstart.md
+    - First Router: getting-started/first-router.md
+    - Core Concepts: getting-started/concepts.md
+    - Configuration: getting-started/configuration.md
+    - Enterprise Guide: getting-started/enterprise.md
+    - FAQ: getting-started/faq.md
+
+  - Core Engine:
+    - core/index.md
+    - Overview: core/overview.md
+    - Routing Engine: core/routing-engine.md
+    - HNSW Index: core/hnsw-index.md
+    - Algorithms: core/algorithms.md
+    - Performance: core/performance.md
+    - Python API: core/python-api.md
+    - Rust API: core/rust-api.md
+    - Examples: core/examples.md
+
+  - Runtime:
+    - runtime/index.md
+    - Overview: runtime/overview.md
+    - Architecture:
+      - Bridge: runtime/bridge.md
+      - Execution Engine: runtime/execution-engine.md
+      - Provider Clients: runtime/clients.md
+    - Reliability:
+      - Caching: runtime/caching.md
+      - Batch Processing: runtime/batch.md
+      - State Management: runtime/state.md
+      - Observability: runtime/observability.md
+    - Python API: runtime/python-api.md
+    - Rust API: runtime/rust-api.md
+    - Examples: runtime/examples.md
+
+  - Enterprise:
+    - enterprise/index.md
+    - Overview: enterprise/overview.md
+    - Security:
+      - Security: enterprise/security.md
+      - Authentication: enterprise/authentication.md
+      - RBAC: enterprise/rbac.md
+    - Compliance: enterprise/compliance.md
+    - Multi-Tenancy: enterprise/multi-tenancy.md
+    - Governance:
+      - Governance: enterprise/governance.md
+      - Policies: enterprise/policies.md
+      - Audit: enterprise/audit.md
+    - Reliability:
+      - High Availability: enterprise/high-availability.md
+      - Consensus Engine: enterprise/consensus.md
+      - Idempotency: enterprise/idempotency.md
+      - Transaction Log: enterprise/transaction-log.md
+    - Pricing: enterprise/pricing.md
+    - Support: enterprise/support.md
+
+  - Integrations:
+    - guides/integrations/index.md
+    - LangChain: guides/integrations/langchain.md
+    - LangGraph: guides/integrations/langgraph.md
+    - CrewAI: guides/integrations/crewai.md
+    - AutoGen: guides/integrations/autogen.md
+    - OpenAI: guides/integrations/openai.md
+    - Google: guides/integrations/google.md
+    - Custom: guides/integrations/custom.md
+
+  - Production:
+    - guides/production/index.md
+    - Deployment: guides/production/deployment.md
+    - Configuration: guides/production/configuration.md
+    - Monitoring: guides/production/monitoring.md
+    - Security: guides/production/security.md
+    - Scaling: guides/production/scaling.md
+    - Tuning: guides/production/tuning.md
+    - High Availability: guides/production/high-availability.md
+    - Troubleshooting: guides/production/troubleshooting.md
+
+  - Advanced:
+    - guides/advanced/index.md
+    - Optimization:
+      - Latency Optimization: guides/advanced/latency.md
+      - Performance Tuning: guides/advanced/performance.md
+      - Cost Optimization: guides/advanced/cost-optimization.md
+    - Extensions:
+      - Custom Encoders: guides/advanced/custom-encoders.md
+      - Policy Engine: guides/advanced/policy.md
+      - Multi-Model Routing: guides/advanced/multi-model.md
+      - Metrics & Monitoring: guides/advanced/metrics.md
+      - Plugin System: guides/advanced/plugins.md
+      - Edge Cases: guides/advanced/edge-cases.md
+    - Patterns:
+      - Framework Integration: guides/advanced/framework-integration.md
+      - API Gateway: guides/advanced/api-gateway.md
+
+  - Reference:
+    - reference/index.md
+    - Python SDK: reference/python-sdk.md
+    - Rust Crate: reference/rust-crate.md
+    - REST API: reference/rest-api.md
+    - gRPC API: reference/grpc-api.md
+    - CLI: reference/cli.md
+    - Configuration: reference/configuration.md
+    - Environment Variables: reference/environment.md
+    - Error Codes: reference/errors.md
+    - Metrics: reference/metrics.md
+    - Changelog: reference/changelog.md
+    - Roadmap: reference/roadmap.md
+
+  - Community:
+    - community/index.md
+    - Contributing: community/contributing.md
+    - Code of Conduct: community/code-of-conduct.md
+    - Security: community/security.md
+    - FAQ: community/faq.md
+    - Success Stories: community/success-stories.md
